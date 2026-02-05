@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<sdf version="1.7">
+  <model name="simple_robot">
+    <pose>0 0 0.1 0 0 0</pose>
+    <static>false</static>
+
+    <link name="base_link">
+      <inertial>
+        <mass>10</mass>
+      </inertial>
+
+      <collision name="collision">
+        <geometry>
+          <box><size>0.4 0.3 0.2</size></box>
+        </geometry>
+      </collision>
+
+      <visual name="visual">
+        <geometry>
+          <box><size>0.4 0.3 0.2</size></box>
+        </geometry>
+      </visual>
+    </link>
+
+    <!-- Differential drive plugin -->
+    <plugin
+      filename="libignition-gazebo-diff-drive-system.so"
+      name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.3</wheel_separation>
+      <wheel_radius>0.05</wheel_radius>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+    </plugin>
+
+  </model>
+</sdf>
